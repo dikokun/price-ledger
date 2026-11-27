@@ -1,0 +1,75 @@
+/* PriceLedger: editorial ledger / fintech print aesthetic.
+   Paper background, ink text, ruled lines, tabular numbers, and
+   colour reserved for the honest-verdict badges. No gradients. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f3ea; color: #191510; font: 15px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif; padding-bottom: 118px; }
+.masthead { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 20px; background: #191510; color: #f7f3ea; border-bottom: 4px solid #b3231b; flex-wrap: wrap; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.mark { background: #b3231b; color: #fff; font-weight: 800; font-size: 22px; padding: 8px 10px; letter-spacing: 1px; }
+.masthead h1 { margin: 0; font-size: 26px; letter-spacing: .5px; }
+.tag { margin: 0; font-size: 12.5px; color: #d8d0bd; }
+.verified { margin: 0; font-weight: 700; background: #f7f3ea; color: #14532d; padding: 8px 12px; border: 2px solid #14532d; font-size: 13.5px; }
+#app { max-width: 1280px; margin: 0 auto; padding: 14px 16px 8px; }
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 12px; }
+.kpi { background: #fffdf7; border: 1.5px solid #191510; padding: 8px 12px; box-shadow: 3px 3px 0 #191510; }
+.kpi b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+.kpi span { font-size: 11.5px; text-transform: uppercase; letter-spacing: .6px; color: #5c5546; }
+.controls { background: #fffdf7; border: 1.5px solid #191510; padding: 10px 12px; }
+.search input { width: min(420px, 70vw); padding: 7px 9px; border: 1.5px solid #191510; font-size: 15px; background: #fff; }
+.sort select { padding: 7px; border: 1.5px solid #191510; font-size: 14px; background: #fff; }
+.search, .sort { font-weight: 700; margin-right: 14px; }
+.pillrow { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pilllabel { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; width: 74px; color: #5c5546; }
+.pill { border: 1.5px solid #191510; background: #fff; padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: 13px; }
+.pill.on { background: #191510; color: #f7f3ea; font-weight: 700; }
+.count { font-size: 13px; color: #5c5546; margin: 10px 2px; font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card { background: #fffdf7; border: 1.5px solid #191510; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cat { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: #5c5546; }
+.card h3 { margin: 0; font-size: 16.5px; line-height: 1.25; }
+.badge { font-size: 11px; font-weight: 800; padding: 3px 8px; letter-spacing: .4px; white-space: nowrap; }
+.v-low { background: #14532d; color: #fff; }
+.v-strong { background: #1d4ed8; color: #fff; }
+.v-routine { background: #eab308; color: #191510; }
+.v-skip { background: #b3231b; color: #fff; }
+.prices { margin: 0; font-variant-numeric: tabular-nums; }
+.prices strong { font-size: 24px; }
+.prices.big strong { font-size: 32px; }
+.street { font-weight: 700; color: #14532d; }
+.prices s { color: #8a8171; }
+.offs { margin: 0; font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px; }
+.real { background: #dcfce7; padding: 2px 7px; font-weight: 700; }
+.fake { background: #fee2e2; padding: 2px 7px; }
+.crossrow { margin: 0; display: flex; flex-wrap: wrap; gap: 5px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.cross { border: 1px solid #c9c0aa; padding: 2px 7px; background: #fff; }
+.cross-best { border-color: #14532d; background: #dcfce7; font-weight: 700; }
+.note { margin: 0; font-size: 13px; }
+.meta { margin: 0; font-size: 11.5px; color: #5c5546; }
+.actions { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.view { background: #b3231b; color: #fff; text-decoration: none; font-weight: 800; padding: 7px 11px; font-size: 13.5px; }
+.detail-btn, .watch-btn { border: 1.5px solid #191510; background: #fff; padding: 6px 9px; cursor: pointer; font-size: 12.5px; font-weight: 700; }
+.empty { grid-column: 1 / -1; background: #fffdf7; border: 1.5px dashed #191510; padding: 18px; }
+.drawer { position: fixed; left: 0; right: 0; bottom: 0; background: #191510; color: #f7f3ea; padding: 10px 18px; font-size: 13.5px; max-height: 108px; overflow: auto; border-top: 4px solid #b3231b; z-index: 5; }
+.drawer ul { margin: 4px 0; padding-left: 18px; }
+.watch-total b { color: #86efac; }
+.overlay { position: fixed; inset: 0; background: rgba(25, 21, 16, .72); overflow: auto; padding: 26px 14px; z-index: 9; }
+.sheet { background: #f7f3ea; max-width: 760px; margin: 0 auto; border: 2px solid #191510; box-shadow: 6px 6px 0 #191510; padding: 20px 22px; }
+.sheet h2 { margin: 4px 0 8px; font-size: 24px; }
+.sheet table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; background: #fffdf7; }
+.sheet th, .sheet td { border: 1px solid #c9c0aa; padding: 6px 9px; text-align: left; }
+.best-row { background: #dcfce7; font-weight: 700; }
+.close { float: right; border: 1.5px solid #191510; background: #fff; padding: 6px 10px; cursor: pointer; font-weight: 700; }
+.bars { display: flex; align-items: flex-end; gap: 7px; height: 108px; border-bottom: 2px solid #191510; padding: 0 4px; background: #fffdf7; }
+.bar { flex: 1; background: #8a8171; position: relative; min-height: 22px; }
+.bar-now { background: #14532d; }
+.bar i { position: absolute; top: -17px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+footer { max-width: 1280px; margin: 14px auto; padding: 0 16px; font-size: 12.5px; color: #5c5546; }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } .kpis { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .masthead h1 { font-size: 22px; }
+  .verified { font-size: 12px; }
+  body { padding-bottom: 132px; }
+}
